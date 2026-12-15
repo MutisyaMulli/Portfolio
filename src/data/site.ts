@@ -20,6 +20,35 @@ export const nav = [
 
 export const samples = [
   {
+    company: "Browser extension: HTML previews in pull requests",
+    url: "",
+    caption:
+      "Screenshots of the published extension, using demo data. A button on the pull request's Files tab opens a preview that renders each changed HTML file with its real styling and images, and follows links between pages.",
+    images: [
+      { src: "images/extension-pr-button.png", alt: "A pull request Files tab listing three added files, with a Preview HTML button at the bottom right" },
+      { src: "images/extension-preview-index.png", alt: "The extension's preview page, with a list of changed HTML files on the left and the rendered Getting Started page on the right" },
+      { src: "images/extension-preview-linked-page.png", alt: "The preview following a cross-reference link to a second page from the same commit, without leaving the tab" },
+    ],
+  },
+  {
+    company: "In-app help: request flow",
+    url: "",
+    caption:
+      "A slide from the engineering overview I wrote for the in-app help change. It traces the seven steps from the Help button to the served page, with the route code.",
+    images: [
+      { src: "images/request-flow-slide.png", alt: "A slide titled From the button to the page, listing seven request steps beside a server code excerpt that checks authentication, availability and security headers before serving static files" },
+    ],
+  },
+  {
+    company: "Release documentation pipeline",
+    url: "",
+    caption:
+      "An excerpt from the internal documentation I wrote on the release documentation pipeline. Work items that meet set field conditions generate a documentation pull request, and one build step publishes the result.",
+    images: [
+      { src: "images/release-automation-overview.png", alt: "A documentation page with a flow diagram from work items through release note and product documentation creation to a build and publish step, above a table of automated actions" },
+    ],
+  },
+  {
     company: "Chameleon Software, Case Manager",
     url: "https://learning.casemanager.biz/",
     caption:
@@ -205,18 +234,18 @@ const projectData = [
     ],
   },
   {
-    heading: "Help inside an internal app",
+    heading: "In-app help for an internal operations app",
     slug: "help-inside-an-app",
-    tags: ["In-product help", "Testing"],
+    tags: ["In-product help", "Node.js", "Testing"],
     summary:
-      "I added a Help route and a navigation button to an internal operations app, so people can read the documentation without leaving the app.",
+      "I added a Help section to an internal operations app. The app serves a prebuilt documentation site from its own route, with no build or rendering work at request time.",
     outcome:
-      "Twelve help pages and a working Help route on a feature branch. The change touches 22 files and comes with automated tests that follow the existing test style.",
+      "A Help route and navigation entry with test coverage that follows the existing suite, with the request flow and design documented for review.",
     paragraphs: [
-      "I started by reading the app's code and listing ways to serve a built documentation site while using as few server resources as possible. I chose to serve the finished pages as plain files from one new route, so building the documentation never runs inside the app.",
-      "I wrote the change on a feature branch: a new Help route and a button in the navigation bar. It touches 22 files, adding about 255 lines and removing 15. A new test file of 157 lines follows the pattern of the existing tests.",
-      "I also wrote 12 help pages on using the app, a 12-slide presentation for stakeholders, and engineering notes for the pull request. The notes cover where the content lives, how it is built, how it is published, and what the production server needs.",
-      "Finally I scanned the app's code to recommend which other topics to document, using the team's existing page templates and leaving out internal details.",
+      "The constraint was that documentation should add no load to the application. I compared ways of serving a generated documentation site and chose static delivery. The site is built ahead of time, and the app only serves the finished files from a dedicated route. Nothing is rendered or compiled at request time, and the content lives outside the application's codebase, so a documentation update does not need an application release.",
+      "The Help button stays hidden until the status endpoint reports that help is enabled. The route requires an authenticated session, so a request without one returns 401. It returns 404 when the built site is not present, sets frame-ancestors and X-Frame-Options headers so the pages can only be framed by the app itself, and serves files from a directory set by an environment variable. The availability check runs on each request, so replacing the files needs no restart.",
+      "The change touches 22 files, about 255 lines added and 15 removed. I kept it separate from the existing preview route, which is scoped to one product's build, instead of widening that route. A new 157-line spec covers the route and follows the structure of the existing tests.",
+      "I documented the design for review: where the content is stored, how it is built and published, and what the production server needs configured. I also wrote the 12 user help pages that ship with it.",
     ],
   },
   {
@@ -224,13 +253,13 @@ const projectData = [
     slug: "publishing-by-pull-request",
     tags: ["Publishing", "Azure DevOps", "Review"],
     summary:
-      "Each publish of built documentation goes through its own branch and pull request, so a second person reviews what goes live.",
+      "Built documentation is published through a reviewed, branch-per-release flow into a publishing repository, with an explicit gate before a new product becomes publicly visible.",
     outcome:
-      "Every publish is reviewed before release. One publish covered 169 files, and a comparison of one build showed exactly which 47 files changed.",
+      "Every publish is reviewed before release. One publish covered 169 files, and review of one build's diff caught two classes of broken links.",
     paragraphs: [
-      "Built help output is copied into a publishing repository on a branch named for the product, for example features/product-publish. I open a pull request for it and a reviewer completes it. For team documentation I leave pull requests open for a person to review.",
-      "When I checked the changes in one build, I found 47 files with 191 lines added and 95 removed. The main fixes were hard-coded production links, which I changed to root-relative links, and links to retired folders, which I repaired in about 30 release-note files.",
-      "Adding a new product follows the same path: a publishing folder, a metadata file and a navigation entry, all through pull requests. There is a yes or no check before a product appears on the public landing page, so nothing shows up by accident.",
+      "Each publish is a branch in the publishing repository, named for the product, with a pull request for review. For team documentation the pull request stays open for a human reviewer, and nothing completes automatically.",
+      "Reviewing the diff of one pipeline build exposed two classes of defect. Hard-coded production URLs were converted to root-relative links so the output works in any environment, and links to retired folders were repaired across about 30 release-note files. The build changed 47 files, with 191 additions and 95 deletions.",
+      "Onboarding a new product uses the same path: a publishing folder, a metadata file and a navigation entry, each reviewed as a pull request. A visibility gate keeps the product off the public landing page until it is explicitly approved.",
     ],
   },
   {
@@ -238,13 +267,13 @@ const projectData = [
     slug: "documentation-commands",
     tags: ["Automation", "AI", "Reusable routines"],
     summary:
-      "I write routines that carry out recurring documentation jobs the same way each time, and I keep them in a shared team repository.",
+      "Recurring documentation operations are encoded as reusable commands in a shared team repository, so they run the same way every time.",
     outcome:
-      "Four recent routines, plus a shared set of 24 technical writing commands that I committed. I have made 71 commits to the shared repository since October 2025.",
+      "Four recent commands, plus a shared set of 24 technical writing commands that I committed. I have made 71 commits to the shared repository since October 2025.",
     paragraphs: [
-      "Four of these routines are recent. One adds or updates a tile on a help project's home page. One adds a product to the documentation site. One checks a project's table of contents for missing topics and compares it with the published output. One repairs a document that is missing from the published site; in that case a 33-file branch was cherry-picked and published.",
-      "Other commands in the shared set create release notes for defects, features and user stories, compile and review them, and handle new work-item fields.",
-      "Each routine has a README, and the set includes a test task with 16 dry-run scenarios. Those dry runs have not been done on real projects yet, so I treat the routines as ready for trial, not finished.",
+      "Four commands are recent. One updates the tiles on a help project's home page. One registers a product with the documentation site. One audits a project's table of contents against its topics and against the published output. One repairs a document missing from the published site, which meant cherry-picking a 33-file branch and republishing.",
+      "The shared set also covers release-note creation for defects, features and user stories, along with compilation, review and support for new work-item fields.",
+      "Each command is documented in a README. A test plan of 16 dry-run scenarios is written but has not yet been run against real projects, so the commands are ready for trial rather than proven.",
     ],
   },
   {
@@ -252,13 +281,15 @@ const projectData = [
     slug: "new-product-setup",
     tags: ["Process", "Templates", "Runbook"],
     summary:
-      "I turned the steps for starting documentation on a new product into a repeatable runbook.",
+      "A repeatable procedure for standing up documentation for a new product. It came from a real setup and was fed back into the templates and shared tooling, so the next one needs fewer manual steps.",
     outcome:
-      "One runbook covers the repository, the help project, the publishing folder, product registration and hand-off. Three improvements came out of it for the shared tooling.",
+      "A runbook covering repository creation, the help project, the publishing folder, product registration and administrator hand-off. The setup also produced fixes to the template and the shared project, and three changes to the shared tooling.",
     paragraphs: [
-      "I set up a new documentation project from a template. I swept out the placeholder text, imported an existing help project and renamed the working branch. I logged each step as I went.",
-      "From that log I wrote a runbook in HTML. It covers creating the repository, setting up the help project, adding the publishing folder, registering the product, and handing the work to an administrator.",
-      "During the import, a snippet path was wrong and caused an error. I traced it to its source and fixed it in two pull requests, one in the template and one in the shared project. I also raised three stories, each with a pull request against the shared tooling, for the placeholder swap, the publishing folder step and the navigation check.",
+      "Starting documentation for a new product meant six separate tasks across several systems: create the help project, create the repository, register the product in the operations tool, agree where the product sits in the suite with its decision owners, raise documentation gap cards with the product owner, and begin moving the existing content. I captured the request as one requirements card with those tasks and their dependencies, so the work and the open decisions were visible in one place.",
+      "I ran the first setup myself and logged every step. The project was scaffolded from the standard template: a placeholder sweep so product names and references were correct throughout, an import of the existing help project, and a rename of the working branch to follow the branch convention. Working from a log meant the procedure came from what actually happened, including the steps that failed.",
+      "The import exposed a defect. The template's home page referenced a snippet by a wrong path, which stopped the import with a missing-file error. I treated it as a root-cause problem. I fixed it in the template and checked the other pages for the same class of broken reference. I then checked the shared project for similar issues and fixed those in a second pull request. The import definition file stayed unchanged, since there was nothing to import.",
+      "The runbook turns the log into a procedure: repository creation, help project setup, the publishing folder, product registration, and hand-off to an administrator. It includes the point where a person must approve that the product becomes visible on the public landing page.",
+      "Manual steps that proved error-prone went back into the tooling as three stories, each with a pull request: the placeholder replacement, the publishing-folder step and the navigation visibility check. That way the shared commands perform those steps instead of relying on a manual checklist.",
     ],
   },
 ];
@@ -266,12 +297,12 @@ const projectData = [
 const projectOrder = [
   "html-commit-previewer",
   "help-inside-an-app",
-  "publishing-by-pull-request",
-  "documentation-commands",
-  "new-product-setup",
-  "docs-as-code-migration",
   "issue-to-release",
   "asset-tracker",
+  "documentation-commands",
+  "publishing-by-pull-request",
+  "docs-as-code-migration",
+  "new-product-setup",
 ];
 
 export const projects = projectOrder.map((slug) => projectData.find((p) => p.slug === slug)!);

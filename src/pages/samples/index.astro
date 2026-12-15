@@ -5,25 +5,29 @@ import { samples } from "../../data/site";
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
-<Base title="Samples" path="samples/" description="Published documentation samples by Anthony Mutisya.">
+<Base title="Samples" path="samples/" description="Screenshots of software and documentation work by Anthony Mutisya.">
   <div class="page">
-    <h1 class="page-title">Documentation samples</h1>
-    <p class="lede">Published documentation I wrote and structured.</p>
+    <h1 class="page-title">Samples</h1>
+    <p class="lede">Screenshots of software I built and documentation I produced.</p>
     {
       samples.map((sample) => (
-        <section>
+        <section class="wide sample">
           <h2>{sample.company}</h2>
           <div class="sample-images">
             {sample.images.map((img) => (
-              <img src={`${base}${img.src}`} alt={img.alt} loading="lazy" />
+              <a href={`${base}${img.src}`} target="_blank" rel="noopener noreferrer">
+                <img src={`${base}${img.src}`} alt={img.alt} loading="lazy" />
+              </a>
             ))}
           </div>
           <p>{sample.caption}</p>
-          <p>
-            <a href={sample.url} target="_blank" rel="noopener noreferrer" data-goatcounter-click="sample-link">
-              {sample.url.replace("https://", "")}
-            </a>
-          </p>
+          {sample.url && (
+            <p>
+              <a href={sample.url} target="_blank" rel="noopener noreferrer" data-goatcounter-click="sample-link">
+                {sample.url.replace("https://", "")}
+              </a>
+            </p>
+          )}
         </section>
       ))
     }

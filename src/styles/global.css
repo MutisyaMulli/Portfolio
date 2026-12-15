@@ -452,10 +452,25 @@ summary:focus-visible {
 }
 
 .sample-images img {
+  display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--rule);
   border-radius: 4px;
+}
+
+.sample-images a:first-child:nth-last-child(3),
+.sample-images a:only-child {
+  grid-column: 1 / -1;
+}
+
+.sample-images a:only-child {
+  max-width: 52rem;
+}
+
+.sample > h2,
+.sample > p {
+  max-width: var(--measure);
 }
 
 /* Contact */
