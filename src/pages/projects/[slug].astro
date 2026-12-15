@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+import SourcingDiagram from "../../components/SourcingDiagram.astro";
+import DefenseLayers from "../../components/DefenseLayers.astro";
+import { projects } from "../../data/site";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<Base title={project.heading} path={`projects/${project.slug}/`} description={project.summary}>
+  <article class="page">
+    <p class="crumb"><a href={`${base}projects/`}>Projects</a></p>
+    <h1 class="page-title">{project.heading}</h1>
+    <ul class="tags">
+      {project.tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+    <p class="lede">{project.summary}</p>
+    <p class="outcome"><strong>Result.</strong> {project.outcome}</p>
+    <h2>How it works</h2>
+    {project.paragraphs.map((para) => <p>{para}</p>)}
+    {
+      (project.sourcingDiagram || project.defenseDiagram) && (
+        <div class="wide">
+          {project.sourcingDiagram && <SourcingDiagram />}
+          {project.defenseDiagram && <DefenseLayers />}
+        </div>
+      )
+    }
+  </article>
+</Base>

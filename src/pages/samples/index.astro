@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import { samples } from "../../data/site";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<Base title="Samples" path="samples/" description="Published documentation samples by Anthony Mutisya.">
+  <div class="page">
+    <h1 class="page-title">Documentation samples</h1>
+    <p class="lede">Published documentation I wrote and structured.</p>
+    {
+      samples.map((sample) => (
+        <section>
+          <h2>{sample.company}</h2>
+          <div class="sample-images">
+            {sample.images.map((img) => (
+              <img src={`${base}${img.src}`} alt={img.alt} loading="lazy" />
+            ))}
+          </div>
+          <p>{sample.caption}</p>
+          <p>
+            <a href={sample.url} target="_blank" rel="noopener noreferrer" data-goatcounter-click="sample-link">
+              {sample.url.replace("https://", "")}
+            </a>
+          </p>
+        </section>
+      ))
+    }
+  </div>
+</Base>

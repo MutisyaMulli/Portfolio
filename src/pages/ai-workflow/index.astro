@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import { aiSkills } from "../../data/site";
+---
+
+<Base title="Using AI" path="ai-workflow/" description="How I use AI in documentation work, and the checks that keep a person in charge.">
+  <div class="page">
+    <h1 class="page-title">How I use AI</h1>
+    <p class="lede">
+      I use AI for repetitive work. I don't use it to make decisions, and the
+      checks around it matter more than the tool.
+    </p>
+    <ul class="plain-list">
+      {
+        aiSkills.map((item) => (
+          <li>
+            <h3>{item.term}</h3>
+            <p>{item.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
