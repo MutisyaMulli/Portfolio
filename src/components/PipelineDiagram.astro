@@ -1,0 +1,96 @@
+---
+const stages = [
+  { label: "Write", sub: "kept in Git" },
+  { label: "Build", sub: "automatic" },
+  { label: "Check", sub: "links, contents" },
+  { label: "Second read", sub: "AI, read-only" },
+  { label: "Approve", sub: "a person decides" },
+  { label: "Publish", sub: "live pages" },
+];
+const w = 84;
+const gap = 18;
+const x0 = 4;
+---
+
+<svg
+  class="pipeline-diagram"
+  viewBox="0 0 600 140"
+  role="img"
+  aria-label="Diagram: content is written and stored in Git, built automatically, checked, read a second time by a read-only AI, approved by a person, then published"
+>
+  {
+    stages.map((stage, i) => {
+      const x = x0 + i * (w + gap);
+      const human = stage.label === "Approve";
+      return (
+        <>
+          <rect x={x} y="30" width={w} height="56" rx="4" class={human ? "stage stage--human" : "stage"} />
+          <text x={x + w / 2} y="54" text-anchor="middle" class="stage-label">{stage.label}</text>
+          <text x={x + w / 2} y="71" text-anchor="middle" class="stage-sub">{stage.sub}</text>
+          {i < stages.length - 1 && (
+            <path d={`M${x + w},58 L${x + w + gap - 2},58`} class="arrow" marker-end="url(#arrowhead)" />
+          )}
+        </>
+      );
+    })
+  }
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" class="arrow-head" />
+    </marker>
+  </defs>
+  <path d="M470,92 C 470,112 46,112 46,92" class="loop" marker-end="url(#arrowhead)" />
+  <text x="258" y="134" text-anchor="middle" class="loop-label">if changes are needed, return to writing</text>
+</svg>
+
+<style>
+  .pipeline-diagram {
+    width: 100%;
+    height: auto;
+    margin-top: 8px;
+  }
+
+  .stage {
+    fill: var(--bg-panel);
+    stroke: var(--rule);
+    stroke-width: 1;
+  }
+
+  .stage--human {
+    stroke: var(--accent-2);
+  }
+
+  .stage-label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--text);
+  }
+
+  .stage-sub {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    fill: var(--text-muted);
+  }
+
+  .arrow,
+  .loop {
+    fill: none;
+    stroke: color-mix(in srgb, var(--accent) 55%, var(--rule));
+    stroke-width: 1.5;
+  }
+
+  .loop {
+    stroke-dasharray: 3 3;
+  }
+
+  .arrow-head {
+    fill: var(--accent);
+  }
+
+  .loop-label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    fill: var(--text-muted);
+  }
+</style>

@@ -1,0 +1,101 @@
+---
+import Base from "../../layouts/Base.astro";
+import { experience, capabilities, trackRecord, education, techCredentials, certifications } from "../../data/site";
+---
+
+<Base title="About" path="about/" description="Experience, capabilities and education of Anthony Mutisya, Documentation Engineer.">
+  <div class="page">
+    <h1 class="page-title">About</h1>
+    <p class="lede">Experience, capabilities and credentials.</p>
+
+    <h2>Software engineering and security</h2>
+    <p>
+      I completed a software engineering program at Moringa School in 2025
+      and two Google cybersecurity certificates the same year. I use this in
+      my documentation work: I write the code that builds and publishes
+      content, I test it, and I design it so that unsafe input cannot cause harm.
+      The browser extension and the automated bug-fix process on the Projects
+      page are examples.
+    </p>
+    <ul>
+      {
+        techCredentials.map((item) => (
+          <li class="credential">
+            <span>{item.title}</span>
+            <span>{item.source}, {item.year}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>Experience</h2>
+    <ul class="entries">
+      {
+        experience.map((job) => (
+          <li>
+            <div class="job-head">
+              <h3>{job.company}</h3>
+              {job.date && <span class="job-date">{job.date}</span>}
+            </div>
+            <p class="job-role">{job.role}</p>
+            <p>{job.summary}</p>
+            <ul class="bullets">
+              {job.bullets.map((point) => <li>{point}</li>)}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>Capabilities</h2>
+    {
+      capabilities.map((group) => (
+        <div class="group">
+          <h3>{group.heading}</h3>
+          <ul class="inline-list">
+            {[...group.items, ...(group.moreItems ?? [])].map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      ))
+    }
+
+    <h2>Track record</h2>
+    <p>
+      Alongside full-time and contract roles, I've completed 15 projects as a
+      freelance technical writer on Upwork.
+    </p>
+    <dl class="stats">
+      {
+        trackRecord.map(([label, value]) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <h2>Education</h2>
+    <ul>
+      {
+        education.map((item) => (
+          <li class="credential">
+            <span>{item.title}</span>
+            <span>{item.source}{item.year && `, ${item.year}`}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <h2>Other certifications</h2>
+    <ul>
+      {
+        certifications.map((item) => (
+          <li class="credential">
+            <span>{item.title}</span>
+            <span>{item.source}{item.year && `, ${item.year}`}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

@@ -1,9 +1,9 @@
 ---
 const layers = [
-  "Strip scripts & styles",
-  "Inject strict CSP",
-  "Block external resources",
-  "Sandboxed iframe, no script execution",
+  "Remove scripts and styles",
+  "Add strict browser rules",
+  "Block outside images and links",
+  "Show in a locked box that can't run code",
 ];
 ---
 
@@ -11,10 +11,10 @@ const layers = [
   class="defense-diagram"
   viewBox="0 0 400 300"
   role="img"
-  aria-label="Diagram: a committed HTML file passes through four layered defenses — stripping scripts and styles, injecting a strict content security policy, blocking external resources, and a sandboxed iframe with no script execution — before being rendered safely"
+  aria-label="Diagram: a committed HTML file passes through four layered defenses: stripping scripts and styles, adding strict browser rules, blocking external resources, and a sandboxed iframe with no script execution, before being rendered safely"
 >
   <rect x="80" y="0" width="240" height="32" rx="3" class="box box--io" />
-  <text x="200" y="20" text-anchor="middle" class="io-text">Committed HTML (untrusted)</text>
+  <text x="200" y="20" text-anchor="middle" class="io-text">Committed HTML file (unchecked)</text>
 
   {
     layers.map((label, i) => {
@@ -33,7 +33,7 @@ const layers = [
 
   <line x1="200" y1="248" x2="200" y2="268" class="link" />
   <rect x="80" y="268" width="240" height="32" rx="3" class="box box--io box--out" />
-  <text x="200" y="288" text-anchor="middle" class="io-text io-text--out">Rendered safely in preview</text>
+  <text x="200" y="288" text-anchor="middle" class="io-text io-text--out">Shown safely in the preview</text>
 </svg>
 
 <style>

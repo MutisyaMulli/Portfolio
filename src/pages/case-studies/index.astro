@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import PipelineDiagram from "../../components/PipelineDiagram.astro";
+import { caseStudies } from "../../data/site";
+---
+
+<Base title="Case studies" path="case-studies/" description="Three documentation problems, how they were solved, and what changed.">
+  <div class="page">
+    <h1 class="page-title">Case studies</h1>
+    <p class="lede">
+      Four problems from my documentation work, with product and client
+      details left out.
+    </p>
+    <ul class="entries">
+      {
+        caseStudies.map((study) => (
+          <li class="case">
+            <h3>{study.title}</h3>
+            <dl>
+              <dt>Problem</dt>
+              <dd>{study.problem}</dd>
+              <dt>Approach</dt>
+              <dd>{study.approach}</dd>
+              <dt>Result</dt>
+              <dd>{study.result}</dd>
+            </dl>
+          </li>
+        ))
+      }
+    </ul>
+    <h2>The steps behind it</h2>
+    <p>
+      The same steps apply across these projects: the content is written and
+      stored with its history, built automatically, checked by separate
+      reviewers, approved by a person, then published.
+    </p>
+    <div class="wide"><PipelineDiagram /></div>
+  </div>
+</Base>
