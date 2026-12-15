@@ -7,6 +7,10 @@
   --accent: #1d4ed8;
   --accent-2: #0f766e;
   --accent-edit: #b42318;
+  --button: #1d4ed8;
+  --button-hover: #1740ad;
+  --on-button: #ffffff;
+  color-scheme: light dark;
 
   --font-body: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
   --font-ui: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
@@ -15,6 +19,21 @@
 
   --measure: 40rem;
   --wide: 64rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1720;
+    --bg-panel: #172230;
+    --text: #e8eef4;
+    --text-muted: #a3b3c3;
+    --rule: #2b3a4a;
+    --accent: #8eb0ff;
+    --accent-2: #4fd1c5;
+    --accent-edit: #ff8f7e;
+    --button: #3b64e8;
+    --button-hover: #5578f0;
+  }
 }
 
 * {
@@ -81,8 +100,8 @@ summary:focus-visible {
 }
 
 ::selection {
-  background: var(--accent);
-  color: #fff;
+  background: var(--button);
+  color: var(--on-button);
 }
 
 .skip {
@@ -236,15 +255,15 @@ summary:focus-visible {
 }
 
 .button--primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--button);
+  border-color: var(--button);
+  color: var(--on-button);
 }
 
 .button--primary:hover {
-  background: #1740ad;
-  border-color: #1740ad;
-  color: #fff;
+  background: var(--button-hover);
+  border-color: var(--button-hover);
+  color: var(--on-button);
 }
 
 /* Lists with rules, not cards */
