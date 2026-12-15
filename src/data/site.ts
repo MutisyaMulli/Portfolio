@@ -6,7 +6,7 @@ export const site = {
     "Anthony Mutisya, Documentation Engineer. Documentation and documentation systems for ERP, manufacturing execution and SaaS platforms.",
   url: "https://mutisyamulli.github.io/Portfolio/",
   // Create a free site at goatcounter.com, then put its code here (the part before .goatcounter.com).
-  goatcounter: "anthony",
+  goatcounter: "anthonymulli",
 };
 
 export const nav = [
