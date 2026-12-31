@@ -1,0 +1,26 @@
+---
+import { samples } from "../data/site";
+
+interface Props {
+  id: string | null;
+  caption?: boolean;
+}
+const { id, caption = true } = Astro.props;
+const sample = samples.find((s) => s.id === id);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+{
+  sample && (
+    <figure class="gallery">
+      <div class="sample-images">
+        {sample.images.map((img) => (
+          <a href={`${base}${img.src}`} target="_blank" rel="noopener noreferrer">
+            <img src={`${base}${img.src}`} alt={img.alt} loading="lazy" />
+          </a>
+        ))}
+      </div>
+      {caption && <figcaption>{sample.caption} Select an image to see it full size.</figcaption>}
+    </figure>
+  )
+}

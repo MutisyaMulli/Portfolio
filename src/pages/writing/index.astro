@@ -1,0 +1,62 @@
+---
+import Base from "../../layouts/Base.astro";
+import Metrics from "../../components/Metrics.astro";
+import Gallery from "../../components/Gallery.astro";
+import { writingSamples, caseStudies, samples } from "../../data/site";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const caseManager = samples.find((s) => s.id === "casemanager")!;
+---
+
+<Base title="Writing" path="writing/" description="Writing samples and documentation work by Anthony Mutisya.">
+  <div class="page">
+    <h1 class="page-title">Writing</h1>
+    <p class="lede">Samples you can read, and documentation work I've done.</p>
+    {
+      writingSamples.map((set) => (
+        <>
+          <h2>{set.group}</h2>
+          <ul class="cards">
+            {set.items.map((item) => (
+              <li class={`card theme-${set.theme}`}>
+                <h3>
+                  <a href={`${base}${item.href}`}>{item.title}</a>
+                </h3>
+                <p>{item.type}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    }
+    <h2>Published help site</h2>
+    <h3>{caseManager.company}</h3>
+    <div class="wide"><Gallery id={caseManager.id} /></div>
+    <p>
+      <a href={caseManager.url} target="_blank" rel="noopener noreferrer" data-goatcounter-click="sample-link">
+        {caseManager.url.replace("https://", "")}
+      </a>
+    </p>
+    <h2>Documentation process</h2>
+    <p>Product and client names are omitted for confidentiality.</p>
+    <ul class="cards">
+      {
+        caseStudies.map((study) => (
+          <li class={`card case theme-${study.theme}`} id={study.id}>
+            <h3>{study.title}</h3>
+            <Metrics items={study.metrics} />
+            <dl>
+              <dt>Problem</dt>
+              <dd>{study.problem}</dd>
+              <dt>Approach</dt>
+              <dd>{study.approach}</dd>
+              <dt>Result</dt>
+              <dd>{study.result}</dd>
+            </dl>
+            <Gallery id={study.shots} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
