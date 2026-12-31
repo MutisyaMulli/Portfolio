@@ -1,5 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Metrics from "../../components/Metrics.astro";
+import Gallery from "../../components/Gallery.astro";
 import SourcingDiagram from "../../components/SourcingDiagram.astro";
 import DefenseLayers from "../../components/DefenseLayers.astro";
 import { projects } from "../../data/site";
@@ -13,21 +15,33 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
 <Base title={project.heading} path={`projects/${project.slug}/`} description={project.summary}>
-  <article class="page">
-    <p class="crumb"><a href={`${base}projects/`}>Projects</a></p>
+  <article class={`page theme-${project.theme}`}>
+    <p class="crumb"><a href={`${base}projects/`}>Tools and apps</a></p>
     <h1 class="page-title">{project.heading}</h1>
     <ul class="tags">
       {project.tags.map((tag) => <li>{tag}</li>)}
     </ul>
     <p class="lede">{project.summary}</p>
-    <p class="outcome"><strong>Result.</strong> {project.outcome}</p>
-    <h2>How it works</h2>
-    {project.paragraphs.map((para) => <p>{para}</p>)}
+    <Metrics items={project.metrics} />
+    <h2>Problem</h2>
+    <p>{project.problem}</p>
+    <h2>What I built</h2>
+    {project.built.map((para) => <p>{para}</p>)}
     {
       (project.sourcingDiagram || project.defenseDiagram) && (
         <div class="wide">
           {project.sourcingDiagram && <SourcingDiagram />}
           {project.defenseDiagram && <DefenseLayers />}
+        </div>
+      )
+    }
+    <h2>Result</h2>
+    <p class="outcome">{project.result}</p>
+    {
+      project.shots && (
+        <div class="wide">
+          <h2>Screenshots</h2>
+          <Gallery id={project.shots} />
         </div>
       )
     }

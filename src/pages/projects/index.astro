@@ -1,31 +1,51 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { projects } from "../../data/site";
+import PipelineDiagram from "../../components/PipelineDiagram.astro";
+import { projectGroups, samples, aiApproach } from "../../data/site";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
-<Base title="Projects" path="projects/" description="Documentation tooling, automation and migration projects by Anthony Mutisya.">
+<Base title="Tools and apps" path="projects/" description="Apps, extensions and documentation tools built by Anthony Mutisya.">
   <div class="page">
-    <h1 class="page-title">Projects</h1>
-    <p class="lede">
-      Applications, extensions and tooling I built, and the documentation systems around them.
-    </p>
-    <ul class="entries">
+    <h1 class="page-title">Tools and apps</h1>
+    <p class="lede">Apps, extensions and documentation tools I've built.</p>
+    {
+      projectGroups.map((group) => (
+        <>
+          <h2>{group.heading}</h2>
+          <ul class="cards">
+            {group.projects.map((project) => (
+              <li class={`card theme-${project.theme}`}>
+                {samples
+                  .filter((s) => s.id === project.shots)
+                  .map((s) => (
+                    <a class="thumb" href={`${base}projects/${project.slug}/`} tabindex="-1" aria-hidden="true">
+                      <img src={`${base}${s.images[Math.min(1, s.images.length - 1)].src}`} alt="" loading="lazy" />
+                    </a>
+                  ))}
+                <h3>
+                  <a href={`${base}projects/${project.slug}/`}>{project.heading}</a>
+                </h3>
+                <p>{project.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    }
+    <h2 id="ai">How I use AI</h2>
+    <p>I use AI for repetitive work. I make the decisions and check what it produces.</p>
+    <ul class="plain-list">
       {
-        projects.map((project) => (
+        aiApproach.map(([term, body]) => (
           <li>
-            <h3>
-              <a href={`${base}projects/${project.slug}/`}>{project.heading}</a>
-            </h3>
-            <ul class="tags">
-              {project.tags.map((tag) => <li>{tag}</li>)}
-            </ul>
-            <p>{project.summary}</p>
-            <p class="outcome"><strong>Result.</strong> {project.outcome}</p>
+            <h3>{term}</h3>
+            <p>{body}</p>
           </li>
         ))
       }
     </ul>
+    <div class="wide"><PipelineDiagram /></div>
   </div>
 </Base>

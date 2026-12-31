@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { site, principles, projects } from "../data/site";
+import { pillars, highlights } from "../data/site";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
@@ -10,53 +10,45 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     <section class="hero">
       <h1>Anthony Mutisya</h1>
       <p class="byline">
-        Documentation Engineer
+        Documentation Engineer · Technical writing, automation and security
       </p>
       <div class="actions">
-        <a class="button button--primary" href={`${base}projects/`}>See my work</a>
+        <a class="button button--primary" href={`${base}writing/`}>See my work</a>
         <a class="button" href={`${base}contact/`}>Get in touch</a>
       </div>
     </section>
 
-    <p>
-      I am a documentation engineer with six years of experience in ERP,
-      manufacturing execution, enterprise sales and medical software. I build
-      the tools that produce and publish documentation, and I add features to
-      applications themselves, such as in-app help and browser extensions.
-    </p>
-    <p>
-      I trained as a software engineer at Moringa School and hold Google
-      cybersecurity certificates, and I use both in my work. I write code with
-      security in mind, I test it, and I review changes through pull requests.
-      My earlier writing and QA background means I check what I build against
-      the product. I take freelance projects alongside my job.
+    <dl class="metrics metrics--hero wide">
+      {
+        highlights.map(([value, label, theme]) => (
+          <div class={`theme-${theme}`}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <p class="lede">
+      I'm a documentation engineer moving into cybersecurity. I write technical
+      documentation, build the tools that produce it, and design those tools to
+      handle untrusted input safely.
     </p>
 
-    <h2>How I work</h2>
-    <ul class="plain-list">
+    <ul class="pillars wide">
       {
-        principles.map((p) => (
-          <li>
-            <h3>{p.term}</h3>
+        pillars.map((p) => (
+          <li class={`card theme-${p.theme}`}>
+            <h2>{p.term}</h2>
             <p>{p.body}</p>
+            <div class="lead">
+              <h3><a href={`${base}${p.lead.href}`}>{p.lead.title}</a></h3>
+              <p>{p.lead.text}</p>
+            </div>
+            <p class="more"><a href={`${base}${p.href}`}>{p.link}</a></p>
           </li>
         ))
       }
     </ul>
-
-    <h2>Selected work</h2>
-    <ul class="entries">
-      {
-        projects.slice(0, 3).map((project) => (
-          <li>
-            <h3>
-              <a href={`${base}projects/${project.slug}/`}>{project.heading}</a>
-            </h3>
-            <p>{project.outcome}</p>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="more"><a href={`${base}projects/`}>All projects</a></p>
   </div>
 </Base>
